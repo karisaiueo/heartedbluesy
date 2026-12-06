@@ -1,4 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import ParallaxScroll from "@/components/ParallaxScroll";
+import GlobalClickSparkle from "@/components/GlobalClickSparkle";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,7 +24,14 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <noscript>
+          <style>{`.reveal-scroll{opacity:1!important;scale:1!important;rotate:0deg!important;translate:0 0!important}.section-reveal{opacity:1!important;translate:0 0!important}.typed-char{opacity:1!important}.type-caret{display:none!important}`}</style>
+        </noscript>
+        {children}
+        <ParallaxScroll />
+        <GlobalClickSparkle />
+      </body>
     </html>
   );
 }

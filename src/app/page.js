@@ -1,69 +1,109 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Playfair_Display, Pinyon_Script } from 'next/font/google';
+import { createDesignUnit } from '@/lib/responsive';
 
-export default function Home() {
+const serif = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+});
+
+const script = Pinyon_Script({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+});
+
+const u = createDesignUnit(430);
+
+// ====== Ganti sesuai kebutuhan ======
+
+// ====== Ganti sesuai kebutuhan ======
+const PHOTO_SRC = '/foto1.jpg'; // taruh foto di folder /public
+const DATE_TEXT = '15.01.2027';
+const NAMES = 'Karina & Heeseung';
+const NEXT_HREF = '/tomyfavoriteperson';
+// ====================================
+
+export default function Frame1() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-dvh w-full overflow-x-hidden bg-[#3a3c4b]">
+      <div className="design-frame">
+        <main
+          className={`${serif.className} flex min-h-dvh w-full flex-col items-center text-center text-[#eeeae2]`}
+          style={{ padding: `${u(96)} ${u(24)} ${u(56)}` }}
+        >
+          {/* Judul */}
+          <header className="anim-rise flex flex-col items-center">
+            <p className="leading-none tracking-wide" style={{ fontSize: u(16) }}>
+              TODAY IS OUR
+            </p>
+            <h1
+              className={`${script.className} font-normal leading-[1.1]`}
+              style={{ marginTop: u(6), fontSize: u(54) }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Mensiversary
+            </h1>
+          </header>
+
+          {/* Photo strip */}
+          <section
+            aria-label="Photo strip"
+            className="anim-pop hover-lift flex justify-center bg-[#353747] shadow-[inset_0_0_28px_rgba(20,21,30,0.45)]"
+            style={{
+              marginTop: u(40),
+              width: u(265),
+              paddingBlock: u(44),
+              '--delay': '160ms',
+            }}
+          >
+            <div
+              className="flex flex-col bg-[#f2f0eb] shadow-[0_6px_18px_rgba(0,0,0,0.28)]"
+              style={{
+                height: u(377),
+                width: u(178),
+                gap: u(8),
+                padding: `${u(9)} ${u(7)} 0`,
+              }}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              {[1, 2].map((n) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={n}
+                  src={PHOTO_SRC}
+                  alt={`Foto ${n}`}
+                  className="block w-full bg-[#1d1e27] object-cover grayscale"
+                  style={{ height: u(153) }}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* Info */}
+          <footer
+            className="anim-rise flex flex-col items-center"
+            style={{ marginTop: u(34), '--delay': '260ms' }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <p className="tracking-wide" style={{ fontSize: u(17) }}>
+              {DATE_TEXT}
+            </p>
+            <p className="tracking-wide opacity-90" style={{ marginTop: u(18), fontSize: u(14) }}>
+              {NAMES}
+            </p>
+            <Link
+              href={NEXT_HREF}
+              className="soft-btn border border-[#eeeae2] tracking-wide hover:bg-[#eeeae2] hover:text-[#3a3c4b] focus-visible:bg-[#eeeae2] focus-visible:text-[#3a3c4b] focus-visible:outline-none"
+              style={{
+                marginTop: u(38),
+                padding: `${u(5)} ${u(11)}`,
+                fontSize: u(11),
+              }}
+            >
+              Next
+            </Link>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }
