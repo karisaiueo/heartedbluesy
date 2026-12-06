@@ -4,7 +4,8 @@
   --background: #3a3c4b;
   --foreground: #eeeae2;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
+  /* globals.css, di dalam :root */
+  color-scheme: only light;
 }
 
 @theme inline {
